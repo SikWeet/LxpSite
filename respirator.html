@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Расписание</title>
+  <style>
+    body { font-family: -apple-system, Arial; padding: 20px; }
+    pre { white-space: pre-wrap; word-wrap: break-word; background: #f2f2f2; padding: 15px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Расписание</h2>
+  <pre id="data">Загрузка...</pre>
+
+  <script>
+    const group = "КИС-2529";
+    const url = `https://api.stavmk.ru/widget/schedule/get?group=${encodeURIComponent(group)}`;
+
+    fetch(url, {
+      method: "GET",
+      headers: {
+        "Accept": "application/json"
+      }
+    })
+    .then(res => {
+      if (!res.ok) throw new Error("Ошибка запроса: " + res.status);
+      return res.json();
+    })
+    .then(data => {
+      document.getElementById("data").textContent = JSON.stringify(data, null, 2);
+    })
+    .catch(err => {
+      document.getElementById("data").textContent = "Ошибка: " + err;
+    });
+  </script>
+</body>
+</html>
